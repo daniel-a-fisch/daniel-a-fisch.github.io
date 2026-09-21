@@ -33,7 +33,7 @@ See my [Research page](/research/) for more details on my work, or an example pr
 <div class="section">
   <h2 class="section__title">Research</h2>
   {% include research-list.html limit=3 %}
-  <p><a href="{{ "/research/" | relative_url }}">All research</a></p>
+  <p class="all-research"><a class="action-link" href="{{ "/research/" | relative_url }}">All research <span aria-hidden="true">→</span></a></p>
 </div>
 
 <div class="section">

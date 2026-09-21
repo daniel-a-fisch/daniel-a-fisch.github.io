@@ -13,17 +13,17 @@ layout: default
 </div>
 
 {%- if page.paper or page.link -%}
-<p>
+<div class="research-actions" aria-label="Research links">
   {%- if page.paper -%}
-    <a href="{{ page.paper | relative_url }}">PDF</a>
+    <a class="action-link" href="{{ page.paper | relative_url }}">PDF <span aria-hidden="true">↗</span></a>
   {%- endif -%}
   {%- if page.paper and page.link -%}
-    &middot;
+    <span class="research-actions__separator" aria-hidden="true">·</span>
   {%- endif -%}
   {%- if page.link -%}
-    <a href="{{ page.link }}">Published version</a>
+    <a class="action-link" href="{{ page.link }}">Published version <span aria-hidden="true">↗</span></a>
   {%- endif -%}
-</p>
+</div>
 {%- endif -%}
 
 <div class="prose">
