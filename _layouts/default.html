@@ -11,9 +11,15 @@
       {%- endcomment -%}
       <div class="site-header__inner">
         <a href="{{ "/" | relative_url }}" class="site-header__name">{{ site.title }}</a>
-        <nav class="site-nav">
+        <nav class="site-nav" aria-label="Primary navigation">
           {%- for item in site.nav -%}
+            {%- assign is_current = false -%}
             {%- if item.url == page.url -%}
+              {%- assign is_current = true -%}
+            {%- elsif item.url == '/research/' and page.url contains '/research/' -%}
+              {%- assign is_current = true -%}
+            {%- endif -%}
+            {%- if is_current -%}
               <a href="{{ item.url | relative_url }}" class="is-current" aria-current="page">{{ item.title }}</a>
             {%- else -%}
               <a href="{{ item.url | relative_url }}">{{ item.title }}</a>

@@ -21,6 +21,16 @@
         {%- if item.summary -%}
         <div class="research-item__summary">{{ item.summary }}</div>
         {%- endif -%}
+        {%- if item.paper or item.link -%}
+        <div class="research-item__actions">
+          {%- if item.paper -%}
+          <a class="action-link" href="{{ item.paper | relative_url }}">PDF <span aria-hidden="true">↗</span></a>
+          {%- endif -%}
+          {%- if item.link -%}
+          <a class="action-link" href="{{ item.link }}">Published version <span aria-hidden="true">↗</span></a>
+          {%- endif -%}
+        </div>
+        {%- endif -%}
       </article>
     {%- endfor -%}
   {%- else -%}
